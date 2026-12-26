@@ -1,19 +1,20 @@
 import { useState, type FormEvent } from "react";
-import * as HabitProviderModule from "../context/HabitProvider";
+import { useHabits } from "../context/useHabits";
 import { Button } from "./Button";
 
 export function HabitForm() {
     const [name, setName] = useState("")
-    const habitContext = HabitProviderModule as any;
-    const { addHabit } = habitContext.useHabits?.() ?? habitContext.useHabitContext?.() ?? { addHabit: () => {} };
-
+    const { addHabit } = useHabits()
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
 
         const trimmedName = name.trim()
+        console.log("trimmedName:", trimmedName);
         if (trimmedName === "") return
 
+
         addHabit(trimmedName)
+       
         setName("")
     }
 
